@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>@saurabh22102008 — NextSem Coding Portfolio</title>
+  <style>
+    :root { --bg:#030712; --card:rgba(11,17,32,0.82); --border:rgba(148,163,184,0.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:28px 16px 60px; background-size:cover; background-position:center; background-attachment:fixed; transition:background 0.25s ease, color 0.25s ease; }
+    body.has-wallpaper::before { content:""; position:fixed; inset:0; background:rgba(3,7,18,0.58); backdrop-filter:blur(2px); z-index:0; pointer-events:none; }
+    .wrap { position:relative; z-index:1; max-width:1040px; margin:0 auto; }
+    .hero { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:24px; padding:24px 28px; margin-bottom:22px; box-shadow:0 20px 50px rgba(0,0,0,0.35); }
+    .user { display:flex; align-items:center; gap:16px; }
+    .avatar { width:64px; height:64px; border-radius:999px; border:2.5px solid var(--accent); object-fit:cover; background:#1e293b; }
+    h1 { margin:0; font-size:24px; font-weight:900; }
+    .sub { color:var(--muted); font-size:13.5px; margin-top:4px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:6px; background:var(--accent); color:#052e16; font-weight:800; font-size:12.5px; padding:9px 16px; border-radius:999px; text-decoration:none; border:none; cursor:pointer; }
+    .btn-sec { display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.7); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:12.5px; padding:8px 14px; border-radius:999px; text-decoration:none; cursor:pointer; }
+    .customizer { display:none; background:var(--card); backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:20px; padding:18px 22px; margin-bottom:22px; }
+    .customizer.open { display:block; }
+    .cust-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+    .swatch { width:28px; height:28px; border-radius:999px; border:2px solid #fff; cursor:pointer; }
+    .wp-btn { padding:6px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(15,23,42,0.65); color:var(--text); font-size:12px; font-weight:700; cursor:pointer; }
+    .wp-input { flex:1; min-width:210px; padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(2,6,23,0.7); color:var(--text); font-size:12.5px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:26px; }
+    .card { background:var(--card); backdrop-filter:blur(12px); border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; }
+    .tag { font-size:11px; font-weight:800; color:var(--accent); letter-spacing:.06em; text-transform:uppercase; }
+    .title { font-size:18px; font-weight:800; margin:4px 0 0; }
+    .stat { font-size:13px; color:var(--muted); }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .sec-title { font-size:17px; font-weight:900; margin:18px 0 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .repo-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .item-card { background:var(--card); backdrop-filter:blur(10px); border:1px solid var(--border); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+    .item-card a { color:var(--accent); font-weight:800; font-size:12.5px; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="user">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/340237267?v=4" alt="saurabh22102008" referrerpolicy="no-referrer" />
+        <div>
+          <h1>@saurabh22102008 • Coding Portfolio</h1>
+          <div class="sub">Live Completed Lessons &amp; GitHub Repositories • NextSem Academy</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-sec" id="toggleCust">&#127912; Customize Background / Wallpaper</button>
+        <a class="btn" href="https://nextsem.online/libre/vba/">NextSem Academy &#8594;</a>
+      </div>
+    </div>
+
+    <div class="customizer" id="custPanel">
+      <div style="font-weight:800;font-size:14px;">Personalize Your Portfolio Theme &amp; Wallpaper</div>
+      <div class="cust-row">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Background Color:</span>
+        <button type="button" class="swatch" style="background:#030712" onclick="setBgColor('#030712','#f8fafc','rgba(11,17,32,0.84)')" title="Obsidian"></button>
+        <button type="button" class="swatch" style="background:#17110d" onclick="setBgColor('#17110d','#f3e7d9','rgba(28,20,15,0.86)')" title="Warm Coffee"></button>
+        <button type="button" class="swatch" style="background:#041f18" onclick="setBgColor('#041f18','#ecfdf5','rgba(6,44,34,0.85)')" title="Emerald"></button>
+        <button type="button" class="swatch" style="background:#081024" onclick="setBgColor('#081024','#f1f5f9','rgba(12,21,46,0.85)')" title="Midnight"></button>
+        <button type="button" class="swatch" style="background:#f8fafc" onclick="setBgColor('#f8fafc','#0f172a','rgba(255,255,255,0.9)')" title="Light"></button>
+        <input type="color" id="customColor" value="#030712" onchange="setBgColor(this.value,'#f8fafc','rgba(11,17,32,0.84)')" title="Pick custom color" />
+      </div>
+      <div class="cust-row">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">Wallpaper:</span>
+        <button type="button" class="wp-btn" onclick="setWallpaper('')">None (Solid)</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/03-emerald-obsidian-3d.png')">Emerald 3D</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/01-bubu-dudu-coding-desk.png')">Coding Desk</button>
+        <button type="button" class="wp-btn" onclick="setWallpaper('https://nextsem.online/wallpapers/02-bubu-dudu-cloud-academy.png')">Cloud Academy</button>
+        <input type="url" id="wpUrl" class="wp-input" placeholder="Paste any custom wallpaper image URL..." />
+        <button type="button" class="btn" onclick="setWallpaper(document.getElementById('wpUrl').value)">Apply</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tag">Track 1 • Automation</div>
+          <div class="title">LibreOffice VBA</div>
+          <div class="stat" id="vbaStat">11 / 20 Lessons Completed</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./libre-vba/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/libre/vba/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 2 • Web</div>
+          <div class="title">HTML5 Interactive</div>
+          <div class="stat" id="htmlStat">Live Chrome IDE & Pages</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./html-track/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/html/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 3 • Office</div>
+          <div class="title">LibreOffice Writer</div>
+          <div class="stat" id="writerStat">GUI Macro Recorder</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./libre-writer/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/libre/writer/">Continue</a>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <div class="tag">Track 4 • Full-Stack</div>
+          <div class="title">50-Day BCA Practicals</div>
+          <div class="stat">CSS, JS, React, Node, Git</div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="./bca-practical/">Live Pages &#8599;</a>
+          <a class="btn-sec" href="https://nextsem.online/practical/">Continue</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <span>&#128640; Completed Work in GitHub Repository (<span id="doneCount">Loading...</span>)</span>
+      <a class="btn-sec" href="https://github.com/saurabh22102008/saurabh22102008.github.io" target="_blank" rel="noopener">View Repo &#8599;</a>
+    </div>
+    <div class="repo-grid" id="completedWorkGrid">
+      <div class="item-card"><div class="stat">Reading saurabh22102008.github.io from GitHub API...</div></div>
+    </div>
+
+    <div class="sec-title"><span>&#128193; Other GitHub Repositories</span></div>
+    <div class="repo-grid" id="otherReposGrid">
+      <div class="item-card"><div class="stat">Loading public repositories...</div></div>
+    </div>
+  </div>
+
+  <script>
+    const USERNAME = "saurabh22102008";
+    const REPO = "saurabh22102008.github.io";
+    const STORE_KEY = "nextsem_portfolio_theme_" + USERNAME;
+
+    function applyTheme(cfg) {
+      if (!cfg) return;
+      if (cfg.bg) document.documentElement.style.setProperty("--bg", cfg.bg);
+      if (cfg.text) document.documentElement.style.setProperty("--text", cfg.text);
+      if (cfg.card) document.documentElement.style.setProperty("--card", cfg.card);
+      if (cfg.wallpaper) {
+        document.body.style.backgroundImage = "url('" + cfg.wallpaper.replace(/'/g, "") + "')";
+        document.body.classList.add("has-wallpaper");
+      } else {
+        document.body.style.backgroundImage = "none";
+        document.body.classList.remove("has-wallpaper");
+      }
+    }
+    function loadCfg() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch { return {}; } }
+    function saveCfg(patch) { const next = Object.assign(loadCfg(), patch); try { localStorage.setItem(STORE_KEY, JSON.stringify(next)); } catch {} applyTheme(next); }
+    window.setBgColor = (bg, text, card) => saveCfg({ bg, text, card });
+    window.setWallpaper = (wallpaper) => saveCfg({ wallpaper: (wallpaper || "").trim() });
+
+    document.getElementById("toggleCust").onclick = () => document.getElementById("custPanel").classList.toggle("open");
+    applyTheme(loadCfg());
+
+    async function loadGitHubPortfolio() {
+      const workGrid = document.getElementById("completedWorkGrid");
+      const countEl = document.getElementById("doneCount");
+      try {
+        const treeRes = await fetch("https://api.github.com/repos/" + USERNAME + "/" + REPO + "/git/trees/HEAD?recursive=1");
+        if (treeRes.ok) {
+          const data = await treeRes.json();
+          const pages = (data.tree || [])
+            .filter((f) => f.type === "blob" && /\/index\.html$/i.test(f.path) && !/^home\/index\.html$/i.test(f.path))
+            .map((f) => f.path.replace(/\/index\.html$/i, ""))
+            .sort();
+          countEl.textContent = pages.length + " Published Pages";
+          if (pages.length) {
+            workGrid.innerHTML = pages.map((p) => {
+              const label = p.replace(/\//g, " / ").toUpperCase();
+              return '<div class="item-card"><div class="tag">Published Work</div><div style="font-weight:800;font-size:14px;">' + label + '</div><div class="actions"><a href="./' + p + '/">Open Live &#8599;</a> &bull; <a href="https://github.com/' + USERNAME + '/' + REPO + '/tree/HEAD/' + p + '" target="_blank" rel="noopener">Code</a></div></div>';
+            }).join("");
+          } else {
+            workGrid.innerHTML = '<div class="item-card"><div class="stat">No lesson pages pushed yet. Push from NextSem Academy!</div></div>';
+          }
+        }
+      } catch { countEl.textContent = "Unavailable"; }
+
+      const reposGrid = document.getElementById("otherReposGrid");
+      try {
+        const rRes = await fetch("https://api.github.com/users/" + USERNAME + "/repos?sort=updated&per_page=8");
+        if (rRes.ok) {
+          const repos = await rRes.json();
+          reposGrid.innerHTML = repos.map((r) =>
+            '<div class="item-card"><div class="tag">' + (r.language || "Repository") + '</div><div style="font-weight:800;font-size:14px;">' + r.name + '</div><div class="stat">' + (r.description || "GitHub project") + '</div><a href="' + r.html_url + '" target="_blank" rel="noopener">Open on GitHub &#8599;</a></div>'
+          ).join("");
+        }
+      } catch {}
+    }
+    loadGitHubPortfolio();
+  </script>
+</body>
+</html>
