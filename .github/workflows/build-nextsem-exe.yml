@@ -1,0 +1,33 @@
+name: Build NextSem Windows EXE
+on:
+  push:
+    paths:
+      - 'libre-vba/lesson-*/App.cs'
+      - '.github/workflows/build-nextsem-exe.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile WinForms EXE
+        shell: pwsh
+        run: |
+          $csc = Get-ChildItem -Path "$env:WINDIR\Microsoft.NET\Framework64" -Filter "csc.exe" -Recurse | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $csc) { throw "csc.exe not found" }
+          $src = "libre-vba/lesson-10/App.cs".Replace('/', '\')
+          & $csc /nologo /target:winexe "/out:StudentCertificateApp.exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll $src
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "StudentCertificateApp.exe" -DestinationPath "StudentCertificateApp-Win.zip" -Force
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v10.0
+          name: "NextSem Lesson 10 Windows App (StudentCertificateApp.exe)"
+          files: |
+            StudentCertificateApp.exe
+            StudentCertificateApp-Win.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
