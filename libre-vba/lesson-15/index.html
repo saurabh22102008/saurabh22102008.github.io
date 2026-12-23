@@ -21,18 +21,18 @@
     <span class="badge">NextSem VBA • Lesson 15 • @saurabh22102008</span>
     <h1>VBA Lesson 15: Clean Multi-Choice Logic</h1>
     <pre><code>Sub CheckGrade()
-    Dim grade As String
-    grade = "A"
-    Select Case grade
-        Case "A"
-            MsgBox "Excellent! Top 10%"
-        Case "B"
-            MsgBox "Good Job!"
-        Case Else
-            MsgBox "Keep Practicing!"
-    End Select
-End Sub</code></pre>
-    <div class="out">MsgBox Output: Excellent! Top 10%</div>
+Dim grade As string
+grade=InputBox("enter your grade")
+select case grade
+case "A"
+msgBox "excellent!"
+case "B"
+Msgbox "good job!"
+case else
+msgbox "keep practicing"
+End Select
+end sub</code></pre>
+    <div class="out">MsgBox Output: keep practicing</div>
     <div class="nav">
       <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
       <a class="nav-btn" id="exeReleaseBtn" href="https://github.com/saurabh22102008/saurabh22102008.github.io/releases" target="_blank" rel="noopener">&#128190; Windows .exe Releases &#8599;</a>
