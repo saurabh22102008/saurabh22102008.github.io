@@ -1,12 +1,12 @@
 Sub CheckGrade()
-    Dim grade As String
-    grade = "A"
-    Select Case grade
-        Case "A"
-            MsgBox "Excellent! Top 10%"
-        Case "B"
-            MsgBox "Good Job!"
-        Case Else
-            MsgBox "Keep Practicing!"
-    End Select
-End Sub
+Dim grade As string
+grade=InputBox("enter your grade")
+select case grade
+case "A"
+msgBox "excellent!"
+case "B"
+Msgbox "good job!"
+case else
+msgbox "keep practicing"
+End Select
+end sub
