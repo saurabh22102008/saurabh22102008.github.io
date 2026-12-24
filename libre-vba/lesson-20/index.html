@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VBA Lesson 20: GST Invoice &amp; Smart Report App — @saurabh22102008</title>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#0b0f17; color:#f8fafc; padding:32px 16px; }
+  .wrap { max-width:780px; margin:0 auto; background:#111827; border:1px solid #1e293b; border-radius:20px; padding:28px; }
+  .badge { display:inline-block; font-size:12px; font-weight:800; color:#34d399; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); padding:4px 12px; border-radius:999px; }
+  h1 { margin:12px 0 6px; font-size:26px; }
+  pre { background:#060c18; border:1px solid #1e293b; border-radius:12px; padding:18px; overflow-x:auto; color:#a7f3d0; font-size:14px; line-height:1.5; }
+  .out { margin-top:16px; background:#f1f5f9; color:#0f172a; border-radius:12px; padding:16px; font-weight:700; }
+  .nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid #1e293b; }
+  .nav-btn { display:inline-block; background:#1e293b; color:#e2e8f0; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:13px; font-weight:800; border:1px solid #334155; }
+  .nav-btn-pri { display:inline-block; background:#10b981; color:#052e16; text-decoration:none; padding:9px 15px; border-radius:10px; font-size:13px; font-weight:800; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">NextSem VBA • Lesson 20 • @saurabh22102008</span>
+    <h1>VBA Lesson 20: GST Invoice &amp; Smart Report App</h1>
+    <pre><code>Sub SmartReport()
+on error resume next
+Dim GST As double
+Dim Amount As double
+Dim Rate As Double
+Dim total As double
+Amount=inputBox("enter the amount of item")
+Rate=inputbox("enter the Rate of GST")
+GST=Amount*Rate/100
+total=Amount+GST
+msgbox "date: "&amp; date() &amp; " | total: Rs."&amp; total
+end sub</code></pre>
+    <div class="out">MsgBox Output: "date: "24/12/2026" | total: Rs."0</div>
+    <div class="nav">
+      <a class="nav-btn-pri" href="../">&#8592; Portfolio Index</a>
+      <a class="nav-btn" id="exeReleaseBtn" href="https://github.com/saurabh22102008/saurabh22102008.github.io/releases" target="_blank" rel="noopener">&#128190; Windows .exe Releases &#8599;</a>
+      <a class="nav-btn" href="https://nextsem.online/libre/vba/">&#8592; Back to NextSem Lesson</a>
+    </div>
+  </div>
+  <script>
+    fetch("https://api.github.com/repos/saurabh22102008/saurabh22102008.github.io/releases")
+      .then(function(r){ return r.ok ? r.json() : []; })
+      .then(function(list){
+        var btn = document.getElementById("exeReleaseBtn");
+        var lessonTag = "v20.0";
+        var lessonNameRe = new RegExp("Lesson\\s+20\\b", "i");
+        for (var i = 0; i < list.length; i++) {
+          var rel = list[i];
+          var tagMatch = (rel.tag_name || "") === lessonTag || lessonNameRe.test(rel.name || "");
+          if (!tagMatch) continue;
+          var assets = rel.assets || [];
+          for (var j = 0; j < assets.length; j++) {
+            if (/\.exe$/i.test(assets[j].name || "")) {
+              btn.href = assets[j].browser_download_url;
+              btn.textContent = "Download " + assets[j].name + " (.exe)";
+              return;
+            }
+          }
+        }
+      })
+      .catch(function(){});
+  </script>
+</body>
+</html>
